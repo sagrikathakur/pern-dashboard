@@ -5,13 +5,13 @@ import { Outlet } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { loadTheme } from '../features/themeSlice'
 import { Loader2Icon } from 'lucide-react'
-import { useUser, SignIn } from '@clerk/react'
+import { SignIn, useUser } from '@clerk/react'
 
 const Layout = () => {
     const [isSidebarOpen, setIsSidebarOpen] = useState(false)
     const { loading } = useSelector((state) => state.workspace)
     const dispatch = useDispatch()
-    const { user, isLoaded } = useUser()
+    const { isLoaded, isSignedIn } = useUser()
 
     // Initial load of theme
     useEffect(() => {
@@ -26,7 +26,7 @@ const Layout = () => {
         )
     }
 
-    if (!user) {
+    if (!isSignedIn) {
         return (
             <div className='flex justify-center items-center h-screen bg-white dark:bg-zinc-950'>
                 <SignIn />
